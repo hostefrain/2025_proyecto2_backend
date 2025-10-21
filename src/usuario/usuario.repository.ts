@@ -29,8 +29,9 @@ export class UsuarioRepository implements IUsuarioRepository{
         return this.usuarioRepository.findOne({ where: { resetPasswordToken: token } });  
     }
 
-    async findOne(options: any): Promise<any> {
-        return this.usuarioRepository.findOne(options);
+    async findOne(id: any): Promise<any> {
+        return this.usuarioRepository.findOne(
+            {where: { id: id }});
     }
 
     async saveUsuario(user: any): Promise<any> {

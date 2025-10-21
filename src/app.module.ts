@@ -6,6 +6,13 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import configuration from './config/configuration';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
+import { VentaModule } from './domain/venta/venta.module';
+import { DetalleVentaModule } from './domain/detalle_venta/detalle_venta.module';
+import { ProductoModule } from './domain/producto/producto.module';
+import { CategoriaModule } from './domain/categoria/categoria.module';
+import { MarcaModule } from './domain/marca/marca.module';
+import { ProveedorModule } from './domain/proveedor/proveedor.module';
+import { ClienteModule } from './domain/cliente/cliente.module';
 
 @Module({
   imports: [
@@ -47,6 +54,13 @@ import { AuthModule } from './auth/auth.module';
     }),
     UsuarioModule,
     AuthModule,
+    VentaModule,
+    DetalleVentaModule,
+    ProductoModule,
+    CategoriaModule,
+    MarcaModule,
+    ProveedorModule,
+    ClienteModule,
   ],
   controllers: [AppController],
   providers: [AppService],

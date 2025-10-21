@@ -7,7 +7,7 @@ import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { AuthGuard } from '@nestjs/passport';
 import { User } from '../usuario/entities/usuario.entity';
-import { GetUser } from './decorators/get-user.decorator';
+import { GetUser } from './decorators/roles.decorators';
 
 
 @Controller('auth')

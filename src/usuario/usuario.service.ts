@@ -1,7 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import type { IUsuarioRepository } from './IUsuarioRepository';
-import { User } from './entities/usuario.entity';
 //import { User } from './entities/usuario.entity';
 
 @Injectable()
