@@ -1,8 +1,4 @@
 import { Injectable, BadRequestException, UnauthorizedException, NotFoundException, Inject } from '@nestjs/common';
-//import { InjectRepository } from '@nestjs/typeorm';
-
-//import { Repository } from 'typeorm';
-//import { User } from '../usuario/entities/usuario.entity';
 import { JwtService } from '@nestjs/jwt';
 import { EmailService } from '../email/email.service';
 import { RegisterDto } from './dto/register.dto';
@@ -11,8 +7,6 @@ import { LoginDto } from './dto/login.dto';
 import * as bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
 import { UsuarioService } from 'src/usuario/usuario.service';
-
-
 
 @Injectable()
 export class AuthService {
@@ -51,7 +45,6 @@ export class AuthService {
       activationToken,
       isActive: false,
     });
-    
 
     // Enviar email de activación
     await this.emailService.sendActivationEmail(email, name, activationToken);
@@ -95,8 +88,12 @@ export class AuthService {
       throw new UnauthorizedException('Usuario o contraseña incorrectos');
     }
 
-    // Generar token JWT
-    const payload = { sub: user.id, email: user.email };
+    // Generar token JWT con el role incluido
+    const payload = { 
+      sub: user.id, 
+      email: user.email,
+      role: user.role // 👈 AGREGAR ESTO
+    };
     const access_token = this.jwtService.sign(payload);
 
     return {
@@ -105,6 +102,7 @@ export class AuthService {
         id: user.id,
         name: user.name,
         email: user.email,
+        role: user.role, // 👈 AGREGAR ESTO
       },
     };
   }

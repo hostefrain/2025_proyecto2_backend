@@ -1,7 +1,7 @@
 // src/auth/guards/roles.guard.ts
 import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { ROLES_KEY } from '../decorators/roles.decorators';
+import { ROLES_KEY } from '../decorators/roles.decorator';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
@@ -12,12 +12,17 @@ export class RolesGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ]);
+    
     if (!requiredRoles) {
-      return true; // si el endpoint no tiene roles definidos, se permite el acceso
+      return true; // Si no hay roles requeridos, permite el acceso
     }
 
     const { user } = context.switchToHttp().getRequest();
-    // Asumimos que user.role viene del JWT
+    
+    if (!user || !user.role) {
+      return false; // Si no hay usuario o no tiene rol, deniega
+    }
+    
     return requiredRoles.includes(user.role);
   }
 }

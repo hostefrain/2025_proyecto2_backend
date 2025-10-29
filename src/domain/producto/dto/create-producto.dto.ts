@@ -11,7 +11,7 @@ export class CreateProductoDto {
     precio: number;
 
     @IsString()
-    fotos: string;
+    imagen: string;
 
     @IsNumber()
     stock: number;
